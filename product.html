@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ButterCup De' Cafe - Products</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom right, #FFF8F0, #F5E6D3);
+            overflow-x: hidden;
+            color: #7D6B5A;
+        }
+        
+        .navbar {
+            background: rgba(255, 253, 248, 0.98);
+            padding: 20px 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 25px rgba(168, 140, 107, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #C9A87E, #B89A6D);
+            -webkit-background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #D4B896;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #8B7D6B;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #D4B896;
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #B89A6D;
+        }
+
+        .nav-links a.active {
+            color: #B89A6D;
+            font-weight: 600;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: #FFFDF8;
+            min-width: 200px;
+            box-shadow: 0 8px 30px rgba(168, 140, 107, 0.15);
+            border-radius: 10px;
+            border: 1px solid rgba(212, 184, 150, 0.2);
+            z-index: 1001;
+            top: 100%;
+            left: 0;
+            padding: 10px 0;
+        }
+
+        .dropdown-content a {
+            color: #8B7D6B;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background: #FAF5EB;
+            color: #B89A6D;
+            padding-left: 25px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown:hover > a {
+            color: #B89A6D;
+        }
+
+        .dropdown > a::after {
+            content: ' ▼';
+            font-size: 12px;
+            margin-left: 5px;
+        }
+        
+        .hero-section {
+            position: relative;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.3)), 
+                        url(picture/cafe.jpg);
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 40px;
+        }
+
+        .hero-content h1 {
+            font-size: 55px;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            color: #f8f8f8;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .products-section {
+            padding: 80px 20px;
+            background: #FFFDF8;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #C9A87E, #B89A6D);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 20px;
+            color: #8B7D6B;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+
+        .category-section {
+            margin-bottom: 80px;
+        }
+
+        .category-title {
+            font-size: 32px;
+            color: #B89A6D;
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #D4B896;
+            position: relative;
+        }
+
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: #C9A87E;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: #FFFDF8;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(212, 184, 150, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 184, 150, 0.2);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(212, 184, 150, 0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .product-content {
+            padding: 25px;
+        }
+
+        .product-title {
+            font-size: 24px;
+            color: #B89A6D;
+            margin: 0 0 10px 0;
+            font-weight: 600;
+        }
+
+        .product-description {
+            font-size: 16px;
+            color: #8B7D6B;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 20px;
+            color: #C9A87E;
+            font-weight: 700;
+            display: block;
+        }
+
+        .note-section {
+            background: linear-gradient(135deg, #FAF5EB, #FFF8F0);
+            padding: 60px 20px;
+            margin-top: 60px;
+            border-radius: 20px;
+            max-width: 800px;
+            margin: 60px auto 0;
+            text-align: center;
+            border: 1px solid rgba(212, 184, 150, 0.3);
+        }
+
+        .note-title {
+            font-size: 28px;
+            color: #B89A6D;
+            margin-bottom: 20px;
+        }
+
+        .note-text {
+            font-size: 18px;
+            color: #8B7D6B;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .signature {
+            font-size: 20px;
+            color: #C9A87E;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+        
+        footer {
+            background: linear-gradient(90deg, #C9A87E, #B89A6D);
+            color: #FFFDF8;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 1100px) {
+            .navbar {
+                padding: 20px 50px;
+            }
+            
+            .nav-links {
+                gap: 25px;
+            }
+            
+            .hero-content h1 {
+                font-size: 45px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 30px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .logo {
+                font-size: 24px;
+                margin-bottom: 10px;
+            }
+            
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-section {
+                height: 50vh;
+            }
+            
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            
+            .hero-content p {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .category-title {
+                font-size: 28px;
+            }
+            
+            .product-card {
+                max-width: 350px;
+                margin: 0 auto;
+            }
+
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                border: none;
+                background: transparent;
+                padding: 10px 0 0 20px;
+            }
+
+            .dropdown-content a {
+                padding: 8px 0;
+            }
+
+            .dropdown:hover .dropdown-content {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .nav-links a {
+                font-size: 16px;
+                padding: 6px 12px;
+            }
+            
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            
+            .hero-content p {
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .category-title {
+                font-size: 24px;
+            }
+            
+            .product-title {
+                font-size: 20px;
+            }
+
+            .note-title {
+                font-size: 24px;
+            }
+
+            .note-text {
+                font-size: 16px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <img src="picture/logo.jpg" alt="Logo">
+            ButtterCup De' Cafe
+        </div>
+        <div class="nav-links">
+            <a href="index.html" target="_blank" >Home</a>
+            <a href="aboutus.html" target="_blank" >About Us</a>
+            <div class="dropdown">
+                <a href="product.html" class="active">Products</a>
+                <div class="dropdown-content">
+                    <a href="#food">Foods</a>
+                    <a href="#drinks">Drinks</a>
+                    <a href="#dessert">Desserts</a>
+                </div>
+            </div>
+            <a href="sales.html" target="_blank" >Sales</a>
+            <a href="reviews.html" target="_blank" >Reviews</a>
+            <a href="contact.html" target="_blank" >Contact</a>
+        </div>
+    </nav>
+
+    
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Our Menu</h1>
+        </div>
+    </section>
+
+   
+    <section class="products-section">
+        <h2 class="section-title"></h2>
+
+       
+        <div class="category-section" id="food">
+            <h3 class="category-title">Foods</h3>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="picture/Grilled Chicken Chop.jpg" alt="Grilled Chicken Chop">
+                    <div class="product-content">
+                        <h3 class="product-title">Grilled Chicken Chop </h3>
+                        <p class="product-description">Juicy grilled chicken served with sauce and sides</p>
+                        <span class="product-price">Rm 15.50</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/Lamb Chop.jpg" alt="Lamb Chop ">
+                    <div class="product-content">
+                        <h3 class="product-title">Lamb Chop </h3>
+                        <p class="product-description">Tender lamb cooked perfectly and served with savory sauce</p>
+                        <span class="product-price">Rm 19.30</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/Spaghetti Carbonara.jpg" alt="Spaghetti Carbonara">
+                    <div class="product-content">
+                        <h3 class="product-title">Spaghetti Carbonara </h3>
+                        <p class="product-description">Creamy pasta with rich sauce and flavorful seasonings</p>
+                        <span class="product-price">Rm 13.00</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/French Fries.jpg" alt="French Fries">
+                    <div class="product-content">
+                        <h3 class="product-title">French Fries </h3>
+                        <p class="product-description">Crispy potato fries, perfect for snacking or sharing</p>
+                        <span class="product-price">Rm 5.00</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/Mac & Cheese.jpg" alt="Mac & Cheese">
+                    <div class="product-content">
+                        <h3 class="product-title">Mac & Cheese </h3>
+                        <p class="product-description">Creamy macaroni baked with a rich cheese blend</p>
+                        <span class="product-price">Rm 13.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="category-section" id="drinks">
+            <h3 class="category-title">Drinks</h3>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="picture/Cookies & Cream Frappe.jpg" alt="Cookies & Cream Frappe">
+                    <div class="product-content">
+                        <h3 class="product-title">Cookies & Cream Frappe</h3>
+                        <p class="product-description">Creamy blended drink with crushed cookies for extra crunch</p>
+                        <span class="product-price">Rm 12.00</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/Mixed Berries Frappe.jpg" alt="Mixed Berries Frappe ">
+                    <div class="product-content">
+                        <h3 class="product-title">Mixed Berries Frappe </h3>
+                        <p class="product-description">Refreshing blend of berries with a sweet and tangy taste</p>
+                        <span class="product-price">Rm 13.00</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/Caramel Frappe.jpg" alt="Caramel Frappe">
+                    <div class="product-content">
+                        <h3 class="product-title">Caramel Frappe </h3>
+                        <p class="product-description">Smooth caramel blend topped with a sweet caramel flavor</p>
+                        <span class="product-price">Rm 12.50</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/Hazelnut Coffee Frappe.jpg" alt="Hazelnut Coffee Frappe">
+                    <div class="product-content">
+                        <h3 class="product-title">Hazelnut Coffee Frappe </h3>
+                        <p class="product-description">Coffee-based frappe with nutty hazelnut aroma</p>
+                        <span class="product-price">Rm 12.50</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/Mocha Frappe.jpg" alt="Mocha Frappe">
+                    <div class="product-content">
+                        <h3 class="product-title">Mocha Frappe </h3>
+                        <p class="product-description">A rich blend of chocolate and coffee in one drink</p>
+                        <span class="product-price">Rm 12.50</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/Cappuccino.jpg" alt="Cappuccino">
+                    <div class="product-content">
+                        <h3 class="product-title">Cappuccino </h3>
+                        <p class="product-description">Espresso with steamed milk and a thick foam layer</p>
+                        <span class="product-price">Rm 8.00</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/Caramel Macchiato.jpg" alt="Caramel Macchiato">
+                    <div class="product-content">
+                        <h3 class="product-title">Caramel Macchiato </h3>
+                        <p class="product-description">Espresso with milk and sweet caramel drizzle</p>
+                        <span class="product-price">Rm 8.00</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/Mocha.jpg" alt="Mocha">
+                    <div class="product-content">
+                        <h3 class="product-title">Mocha</h3>
+                        <p class="product-description">Coffee mixed with chocolate for a creamy taste</p>
+                        <span class="product-price">Rm 8.00</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/Spanish Latte.jpg" alt="Spanish Latte ">
+                    <div class="product-content">
+                        <h3 class="product-title">Spanish Latte </h3>
+                        <p class="product-description">Smooth espresso with sweet, creamy milk</p>
+                        <span class="product-price">Rm 9.00</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/Iced Americano.jpg" alt="Iced Americano">
+                    <div class="product-content">
+                        <h3 class="product-title">Iced Americano </h3>
+                        <p class="product-description">Bold espresso served cold with water for a lighter taste</p>
+                        <span class="product-price">Rm 7.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="category-section" id="dessert">
+            <h3 class="category-title">Desserts</h3>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="picture/Cheesecake.jpg" alt="Cheesecake">
+                    <div class="product-content">
+                        <h3 class="product-title">Cheesecake (1 slice)</h3>
+                        <p class="product-description">Smooth and creamy cheesecake with a rich flavor</p>
+                        <span class="product-price">Rm 8.00</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/Cheese Tart.jpg" alt="Cheese Tart (1 pc)">
+                    <div class="product-content">
+                        <h3 class="product-title">Cheese Tart (1 pc) </h3>
+                        <p class="product-description">Buttery tart filled with soft, creamy cheese</p>
+                        <span class="product-price">Rm 4.00</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/Tiramisu Cake.jpg" alt="Tiramisu Cake (1 slice) ">
+                    <div class="product-content">
+                        <h3 class="product-title">Tiramisu Cake (1 slice) </h3>
+                        <p class="product-description">Soft layered cake with coffee and cocoa flavors</p>
+                        <span class="product-price">Rm 7.00</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/Macarons.jpg" alt="Macarons (1 pc) ">
+                    <div class="product-content">
+                        <h3 class="product-title">Macarons (1 pc) </h3>
+                        <p class="product-description">Colorful almond cookies with sweet, delicate filling</p>
+                        <span class="product-price">Rm 5.00</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="picture/Strawberry panna cotta.jpg" alt="Strawberry Panna Cotta">
+                    <div class="product-content">
+                        <h3 class="product-title">Strawberry Panna Cotta </h3>
+                        <p class="product-description">Light and silky cream dessert with fresh strawberry topping</p>
+                        <span class="product-price">Rm 6.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+    </section>
+
+    
+    <footer>
+        <p>&copy; 2026 ButterCup De' Cafe. All Rights Reserved.</p>
+    </footer>
+
+    
+    <script>
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if(this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 25px rgba(168, 140, 107, 0.2)';
+                navbar.style.background = 'rgba(255, 253, 248, 1)';
+            } else {
+                navbar.style.boxShadow = '0 4px 25px rgba(168, 140, 107, 0.15)';
+                navbar.style.background = 'rgba(255, 253, 248, 0.98)';
+            }
+        });
+
+        
+        document.querySelectorAll('.dropdown > a').forEach(dropdown => {
+            dropdown.addEventListener('click', function(e) {
+                if(window.innerWidth <= 768) {
+                    e.preventDefault();
+                    const content = this.nextElementSibling;
+                    const isVisible = content.style.display === 'block';
+                    
+                    
+                    document.querySelectorAll('.dropdown-content').forEach(item => {
+                        item.style.display = 'none';
+                    });
+                    
+                    
+                    content.style.display = isVisible ? 'none' : 'block';
+                }
+            });
+        });
+
+        
+        document.addEventListener('click', function(e) {
+            if(window.innerWidth <= 768) {
+                if(!e.target.closest('.dropdown')) {
+                    document.querySelectorAll('.dropdown-content').forEach(item => {
+                        item.style.display = 'none';
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

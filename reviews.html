@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ButterCup De' Cafe - Reviews</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom right, #FFF8F0, #F5E6D3);
+            overflow-x: hidden;
+            color: #7D6B5A;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .content-wrapper {
+            flex: 1;
+        }
+        
+        .navbar {
+            background: rgba(255, 253, 248, 0.98);
+            padding: 20px 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 25px rgba(168, 140, 107, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #C9A87E, #B89A6D);
+            -webkit-background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #D4B896;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #8B7D6B;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #D4B896;
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #B89A6D;
+        }
+
+        .nav-links a.active {
+            color: #B89A6D;
+            font-weight: 600;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)), 
+                        url(picture/cafe.jpg);
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 55px;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            color: #f8f8f8;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .gallery-section {
+            padding: 80px 20px;
+            background: #FFFDF8;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #C9A87E, #B89A6D);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 20px;
+            color: #8B7D6B;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+       
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(212, 184, 150, 0.1);
+            transition: all 0.3s ease;
+            background: white;
+            border: 1px solid rgba(212, 184, 150, 0.2);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(212, 184, 150, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(201, 168, 126, 0.9));
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .image-overlay {
+            transform: translateY(0);
+        }
+
+        .image-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .image-date {
+            color: #F5E6D3;
+            font-size: 14px;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, #FAF5EB, #FFF8F0);
+            padding: 60px 20px;
+            margin: 60px auto;
+            border-radius: 20px;
+            max-width: 1000px;
+            border: 1px solid rgba(212, 184, 150, 0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(212, 184, 150, 0.1);
+            transition: all 0.3s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 184, 150, 0.2);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #B89A6D;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #8B7D6B;
+            margin-top: 10px;
+        }
+       
+       footer {
+            background: linear-gradient(90deg, #C9A87E, #B89A6D);
+            color: #FFFDF8;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        footer p {
+            margin: 10px 0;
+            font-size: 16px;
+            opacity: 0.9;
+            
+        }
+        .copyright {
+            margin-top: 30px;
+            font-size: 14px;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 253, 248, 0.2);
+            padding-top: 20px;
+        }
+        
+        @media (max-width: 1100px) {
+            .navbar {
+                padding: 20px 50px;
+            }
+            
+            .nav-links {
+                gap: 25px;
+            }
+            
+            .hero-content h1 {
+                font-size: 45px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 30px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .logo {
+                font-size: 24px;
+                margin-bottom: 10px;
+            }
+            
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-section {
+                height: 70vh;
+            }
+            
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            
+            .hero-content p {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            .gallery-item img {
+                height: 200px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .nav-links a {
+                font-size: 16px;
+            }
+            
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            
+            .hero-content p {
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                max-width: 350px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-number {
+                font-size: 28px;
+            }
+            
+            
+            footer {
+                padding: 30px 15px;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            padding-top: 100px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 10px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 50px;
+            right: 50px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #D4B896;
+        }
+
+        .modal-caption {
+            text-align: center;
+            color: #ccc;
+            padding: 20px;
+            font-size: 18px;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="content-wrapper">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="picture/logo.jpg" alt="Cafe Logo">
+                ButterCup De' Cafe
+            </div>
+             <div class="nav-links">
+            <a href="index.html" target="_blank">Home</a>
+            <a href="aboutus.html" target="_blank">About Us</a>
+            <a href="product.html" target="_blank">Products</a>
+            <a href="sales.html"  target="_blank">Sales</a>
+            <a href="reviews.html" class="active" target="_blank">Reviews</a>
+            <a href="contact.html" target="_blank">Contact</a>
+            </div>
+        </nav>
+
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Reviews</h1>
+                <p>Modern cafe with Western dishes, fresh desserts, and specialty drinks. Perfect for studying, chilling, or catching up</p>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <h2 class="section-title">Review Collection</h2>
+
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openModal('picture/review 1.png', 'Review 1')">
+                    <img src="picture/review 1.png" alt="review 1">
+                </div>
+
+                <div class="gallery-item" onclick="openModal('picture/review 2.png', 'Review 2')">
+                    <img src="picture/review 2.png" alt="review 2">
+                </div>
+
+                <div class="gallery-item" onclick="openModal('picture/review 3.png', 'Review 3')">
+                    <img src="picture/review 3.png" alt="review 3">
+                </div>
+
+                <div class="gallery-item" onclick="openModal('picture/review 4.png', 'Review 4')">
+                    <img src="picture/review 4.png" alt="review 4">
+                </div>
+
+                <div class="gallery-item" onclick="openModal('picture/review 5.png', 'Review 5')">
+                    <img src="picture/review 5.png" alt="review 5">
+                </div>
+
+                <div class="gallery-item" onclick="openModal('picture/review 6.png', 'Review 6')">
+                    <img src="picture/review 6.png" alt="review 6">
+                </div>
+
+                <div class="gallery-item" onclick="openModal('picture/review 7.png', 'Review 7')">
+                    <img src="picture/review 7.png" alt="review 7">
+                </div>
+
+                <div class="gallery-item" onclick="openModal('picture/review 8.png', 'Review 8')">
+                    <img src="picture/review 8.png" alt="review 8">
+                </div>
+
+                <div class="gallery-item" onclick="openModal('picture/review 9.png', 'Review 9')">
+                    <img src="picture/review 9.png" alt="review 9">
+                </div>
+
+                <div class="gallery-item" onclick="openModal('picture/review 10.png', 'Review 10')">
+                    <img src="picture/review 10.png" alt="review 10">
+                </div>
+
+                <div class="gallery-item" onclick="openModal('picture/review 11.png', 'Review 11')">
+                    <img src="picture/review 11.png" alt="review 11">
+                </div>
+
+                <div class="gallery-item" onclick="openModal('picture/review 12.png', 'Review 12')">
+                    <img src="picture/review 12.png" alt="review 12">
+                </div>
+            </div>
+        </section>
+
+        <div id="imageModal" class="modal">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <img class="modal-content" id="modalImage">
+            <div id="modalCaption" class="modal-caption"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="copyright">
+                <p>&copy; 2026 ButterCup De' Cafe. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function openModal(imageSrc, title) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const captionText = document.getElementById('modalCaption');
+            
+            modal.style.display = "block";
+            modalImg.src = imageSrc;
+            captionText.innerHTML = title;
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 25px rgba(168, 140, 107, 0.2)';
+                navbar.style.background = 'rgba(255, 253, 248, 1)';
+            } else {
+                navbar.style.boxShadow = '0 4px 25px rgba(168, 140, 107, 0.15)';
+                navbar.style.background = 'rgba(255, 253, 248, 0.98)';
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('.gallery-item img');
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            const src = img.getAttribute('src');
+                            
+                            if (src && !img.getAttribute('data-loaded')) {
+                                img.setAttribute('data-loaded', 'true');
+                            }
+                            observer.unobserve(img);
+                        }
+                    });
+                }, {
+                    rootMargin: '50px 0px',
+                    threshold: 0.1
+                });
+                
+                images.forEach(img => observer.observe(img));
+            }
+        });
+    </script>
+</body>
+</html>

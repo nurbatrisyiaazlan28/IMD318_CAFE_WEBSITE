@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ButterCup De' Cafe  - About Us</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom right, #FFF8F0, #F5E6D3);
+            overflow-x: hidden;
+            color: #7D6B5A;
+        }
+        
+        .navbar {
+            background: rgba(255, 253, 248, 0.98);
+            padding: 20px 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 25px rgba(168, 140, 107, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #C9A87E, #B89A6D);
+            -webkit-background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #D4B896;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #8B7D6B;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #D4B896;
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #B89A6D;
+        }
+
+        .nav-links a.active {
+            color: #B89A6D;
+            font-weight: 600;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: #FFFDF8;
+            min-width: 200px;
+            box-shadow: 0 8px 30px rgba(168, 140, 107, 0.15);
+            border-radius: 10px;
+            border: 1px solid rgba(212, 184, 150, 0.2);
+            z-index: 1001;
+            top: 100%;
+            left: 0;
+            padding: 10px 0;
+        }
+
+        .dropdown-content a {
+            color: #8B7D6B;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background: #FAF5EB;
+            color: #B89A6D;
+            padding-left: 25px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown:hover > a {
+            color: #B89A6D;
+        }
+
+        .dropdown > a::after {
+            content: ' ▼';
+            font-size: 12px;
+            margin-left: 5px;
+        }
+        
+        .hero-section {
+            position: relative;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.3)), 
+                        url(picture/cafe.jpg);
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 40px;
+        }
+
+        .hero-content h1 {
+            font-size: 55px;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            color: #f8f8f8;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .team-section {
+            padding: 80px 20px;
+            background: #FFFDF8;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 50px;
+            background: linear-gradient(90deg, #C9A87E, #B89A6D);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            background: #FFFDF8;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(212, 184, 150, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 184, 150, 0.2);
+            text-align: center;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(212, 184, 150, 0.2);
+        }
+
+        .team-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .team-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .team-content {
+            padding: 25px;
+        }
+
+        .team-name {
+            font-size: 24px;
+            color: #B89A6D;
+            margin: 0 0 10px 0;
+            font-weight: 600;
+        }
+
+        .team-id {
+            font-size: 18px;
+            color: #C9A87E;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .team-role {
+            font-size: 18px;
+            color: #8B7D6B;
+            font-style: italic;
+        }
+
+        .about-section {
+            padding: 80px 20px;
+            background: linear-gradient(to bottom, #FAF5EB, #FFF8F0);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .about-image {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(212, 184, 150, 0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            padding: 20px;
+        }
+
+        .about-title {
+            font-size: 32px;
+            color: #B89A6D;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .about-description {
+            font-size: 18px;
+            color: #8B7D6B;
+            line-height: 1.8;
+        }
+
+        .vision-mission-section {
+            padding: 80px 20px;
+            background: #FFFDF8;
+        }
+
+        .vm-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .submit-btn {
+            width: 30%;
+            padding: 16px;
+            background: linear-gradient(135deg, #C9A87E, #B89A6D);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #B89A6D, #C9A87E);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 184, 150, 0.2);
+        }
+
+        .vision-card, .mission-card {
+            background: linear-gradient(135deg, #FFFDF8, #FAF5EB);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(212, 184, 150, 0.1);
+            border: 1px solid rgba(212, 184, 150, 0.2);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .vision-card:hover, .mission-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(212, 184, 150, 0.15);
+        }
+
+        .vm-title {
+            font-size: 28px;
+            color: #C9A87E;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .vm-text {
+            font-size: 18px;
+            color: #8B7D6B;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .location-section {
+            padding: 80px 20px;
+            background: linear-gradient(to bottom, #FAF5EB, #FFF8F0);
+            text-align: center;
+        }
+
+        .location-content {
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .location-text {
+            font-size: 18px;
+            color: #8B7D6B;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .map-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(212, 184, 150, 0.15);
+        }
+
+        .map-container img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        footer {
+            background: linear-gradient(90deg, #C9A87E, #B89A6D);
+            color: #FFFDF8;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 1100px) {
+            .navbar {
+                padding: 20px 50px;
+            }
+            
+            .nav-links {
+                gap: 25px;
+            }
+            
+            .hero-content h1 {
+                font-size: 45px;
+            }
+            
+            .about-content, .vm-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 30px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .logo {
+                font-size: 24px;
+                margin-bottom: 10px;
+            }
+            
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-section {
+                height: 50vh;
+            }
+            
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            
+            .hero-content p {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .team-card {
+                max-width: 350px;
+                margin: 0 auto;
+            }
+            
+            .about-image img {
+                height: 300px;
+            }
+            
+            .vision-card, .mission-card {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .nav-links a {
+                font-size: 16px;
+                padding: 6px 12px;
+            }
+            
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            
+            .hero-content p {
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .team-name {
+                font-size: 20px;
+            }
+            
+            .about-title {
+                font-size: 24px;
+            }
+            
+            .vm-title {
+                font-size: 24px;
+            }
+            
+            .map-container img {
+                height: 250px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="picture/logo.jpg" alt="Logo">
+            ButterCup De' Cafe 
+        </div>
+        <div class="nav-links">
+            <a href="index.html" target="_blank">Home</a>
+            <a href="aboutus.html" class="active" target="_blank">About Us</a>
+            <a href="product.html" target="_blank">Products</a>
+            <a href="sales.html" target="_blank">Sales</a>
+            <a href="reviews.html" target="_blank">Reviews</a>
+            <a href="contact.html" target="_blank">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>About Us</h1>
+            
+        </div>
+    </section>
+
+    <section class="team-section">
+        <h2 class="section-title">Our Team</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="picture/bat.jpg" alt="Bat">
+                <div class="team-content">
+                    <h3 class="team-name">NUR BATRISYIA BINTI AZLAN</h3>
+                    <div class="team-id">2023684654</div>
+                    <div class="team-role">SALES MANAGER</div>
+                </div>
+            </div>
+            <div class="team-card">
+                <img src="picture/aina.jpg" alt="Aina">
+                <div class="team-content">
+                    <h3 class="team-name">NURUL AINA NATASYA BINTI ROSLIZAM</h3>
+                    <div class="team-id">2023619488</div>
+                    <div class="team-role">GRAPHIC DESIGNER</div>
+                </div>
+            </div>
+            <div class="team-card">
+                <img src="picture/fina.jpg" alt="Fina">
+                <div class="team-content">
+                    <h3 class="team-name">HANNAH SORFINA BINTI MAIZUL JAZMI</h3>
+                    <div class="team-id">2023825206</div>
+                    <div class="team-role">MARKETING MANAGER</div>
+                </div>
+            </div>
+            <div class="team-card">
+                <img src="picture/wani.jpg" alt="wani">
+                <div class="team-content">
+                    <h3 class="team-name">NUR SHAWANI BINTI SUHAIMI</h3>
+                    <div class="team-id">2023891552</div>
+                    <div class="team-role">FINANCIAL MANAGER</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="picture/logo 1.jpg" alt="Logo">
+                </div>
+                <div class="about-text">
+                    <h2 class="about-title">Background</h2>
+                    <p class="about-description" style="text-align: justify;" >
+                        ButterCup De’ Cafe was founded with the goal of creating a warm and inviting space where everyone can relax and enjoy quality food and drinks. The name “Buttercup” symbolizes happiness, comfort, and simplicity values that are reflected in every corner of the cafe. Designed with a modern pastel theme, Buttercup De’ Cafe offers a cozy and peaceful environment, perfect for studying, working, or spending time with friends.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="about-content" style="grid-template-columns: 1fr; text-align: center;">
+                <div class="about-text">
+                    <h2 class="about-title">Target Customer</h2>
+                    <p class="about-description" style="text-align: justify; max-width: 800px; margin: 0 auto;">
+                        Buttercup Café mainly targets young adults aged 18–30, including students and young professionals, who enjoy cozy, Instagram Mable cafés, quality coffee, frappe, and desserts. They like relaxing, socializing, or studying in a comfortable environment and are active on social media to discover new food and drinks.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="vision-mission-section">
+        <div class="vm-container">
+            <div class="vision-card">
+                <h3 class="vm-title">Vision</h3>
+                <p class="vm-text">
+                    "To be a welcoming and cozy cafe where every customer can enjoy delicious food and drinks in a relaxing and cheerful environment."
+                </p>
+            </div>
+            <div class="mission-card">
+                <h3 class="vm-title">Mission</h3>
+                <p class="vm-text">
+                    • To provide high-quality food, desserts, and drinks that are both delicious and affordable.
+                </p>
+                <p>
+                    • To create a cozy and relaxing atmosphere where customers feel comfortable and happy.
+                </p>
+                <p>
+                    • To offer friendly and attentive service that makes every customer feel valued.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="location-section">
+        <div class="location-content">
+            <h2 class="section-title">We're Open</h2>
+            <p class="location-text">
+                
+            </p>
+            <p class="location-text" style="font-weight: 500;">
+                14, Jalan Dahlia 8/6, Taman Dahlia, 43900 Sepang, Selangor
+            </p>
+        </div>
+        <div class="map-container">
+            <img src="picture/location.jpg" usemap="#image-map">
+            <map name="image-map">
+            <area target="_blank" alt="Location" title="Location" href="https://www.google.com/maps/place/14,+Jalan+Dahlia+8%2F6,+Taman+Dahlia,+43900+Sepang,+Selangor/@2.8243495,101.7186556,17z/data=!3m1!4b1!4m6!3m5!1s0x31cdc76f65c9632d:0x4bfec3d6ee37888b!8m2!3d2.8243495!4d101.7186556!16s%2Fg%2F11kn0q3gtl?entry=ttu&amp;g_ep=EgoyMDI2MDEwNy4wIKXMDSoASAFQAw%3D%3D" coords="0,-1,1212,649" shape="rect">
+            </map>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Click Maps
+        </button>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 ButterCup De' Cafe. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if(this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 25px rgba(168, 140, 107, 0.2)';
+                navbar.style.background = 'rgba(255, 253, 248, 1)';
+            } else {
+                navbar.style.boxShadow = '0 4px 25px rgba(168, 140, 107, 0.15)';
+                navbar.style.background = 'rgba(255, 253, 248, 0.98)';
+            }
+        });
+
+        document.querySelectorAll('.dropdown > a').forEach(dropdown => {
+            dropdown.addEventListener('click', function(e) {
+                if(window.innerWidth <= 768) {
+                    e.preventDefault();
+                    const content = this.nextElementSibling;
+                    const isVisible = content.style.display === 'block';
+                    
+                    document.querySelectorAll('.dropdown-content').forEach(item => {
+                        item.style.display = 'none';
+                    });
+                    
+                    content.style.display = isVisible ? 'none' : 'block';
+                }
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if(window.innerWidth <= 768) {
+                if(!e.target.closest('.dropdown')) {
+                    document.querySelectorAll('.dropdown-content').forEach(item => {
+                        item.style.display = 'none';
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
